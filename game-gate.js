@@ -36,7 +36,11 @@
 #game-prompt input{width:100%;height:48px;border-radius:7px;border:1px solid #43596b;padding:0 13px;background:#060d14;color:#f2fbff;font:20px/1.2 system-ui;letter-spacing:.2em}
 #game-prompt input:focus{border-color:#8cdbef;outline:2px solid #8cdbef2e;outline-offset:1px}
 #game-prompt input[aria-invalid=true]{border-color:#ffad99}
-#game-prompt .gate-message{display:block;min-height:28px;margin:5px 0 3px;color:#ffbba9;font-size:13px}
+#game-prompt .gate-notes{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:10px 0 19px;font-size:13px}
+#gate-hint{display:inline-flex;gap:8px;align-items:baseline;color:#a7bac7}
+#gate-hint strong{color:#8cdbef;font-size:14px;font-weight:500}
+#game-prompt .gate-message{color:#ffbba9}
+#game-prompt .gate-message:not(:empty){flex-basis:100%}
 #game-prompt .gate-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:7px;background:#8cdbef;color:#041219;font-size:15px;font-weight:600}
 #game-prompt .gate-submit:hover{background:#aee9f8}
 #game-prompt .gate-submit:disabled{opacity:.68;cursor:progress}
@@ -51,8 +55,11 @@
       <button type="button" class="gate-cancel"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
     <label for="gate-input"></label>
-    <input id="gate-input" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gate-feedback" autofocus>
-    <span role="status" aria-live="polite" id="gate-feedback" class="gate-message"></span>
+    <input id="gate-input" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gate-hint gate-feedback" autofocus>
+    <div class="gate-notes">
+      <span id="gate-hint"><span></span> <strong></strong></span>
+      <span role="status" aria-live="polite" id="gate-feedback" class="gate-message"></span>
+    </div>
     <button class="gate-submit" type="submit"></button>
   </form>`
   document.body.append(dialog)
@@ -103,6 +110,8 @@
     revision++
     clear()
     form.querySelector('label').textContent=t('Password','访问密码')
+    form.querySelector('#gate-hint span').textContent=t('Password hint','密码提示')
+    form.querySelector('#gate-hint strong').textContent=t('John','约翰')
     cancel.setAttribute('aria-label',section?t('Close','关闭'):t('Back to homepage','返回主页'))
     dialog.showModal()
     input.focus()
