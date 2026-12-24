@@ -317,6 +317,9 @@ nav .profile svg{display:none}
 *,*::after{transition:none!important;animation:none!important}
 }
 #game{border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 2.1fr;padding:55px 0 68px;gap:30px}
+.orbit-link{grid-column:2;display:flex;align-items:center;gap:18px;border-top:1px solid var(--hair);padding-top:25px}
+@media(max-width:720px){.orbit-link{margin-top:24px;padding-top:24px}}
+@media(max-width:490px){.orbit-link{gap:12px}}
 .mines-link{grid-column:2;display:flex;align-items:center;gap:18px;border-top:1px solid var(--hair);padding-top:25px}
 @media(max-width:720px){.mines-link{margin-top:24px;padding-top:24px}}
 @media(max-width:490px){.mines-link{gap:12px}}
@@ -524,6 +527,22 @@ nav .profile svg{display:none}
             <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
           </span>
         </a>
+        <a class="orbit-link" href="./2048.html">
+          <svg class="sudoku-icon" viewBox="0 0 60 60" fill="none" aria-hidden="true" stroke="currentColor">
+            <rect x="1" y="1" width="58" height="58" rx="6" stroke-opacity=".65"/>
+            <path d="M30 1v58M1 30h58" stroke-opacity=".36"/>
+            <rect x="31" y="31" width="27" height="27" rx="4" fill="currentColor" fill-opacity=".17" stroke="none"/>
+            <g fill="currentColor" stroke="none" text-anchor="middle" font-size="16" font-family="Consolas,monospace">
+              <text x="15.5" y="21">2</text><text x="44.5" y="21">4</text><text x="15.5" y="50">8</text><text x="44.5" y="50">16</text>
+            </g>
+          </svg>
+          <span class="game-copy"><span>2048</span>
+            <span class="game-count" data-lang="orbitCopy">Arrow keys or swipe</span>
+          </span>
+          <span class="maker-visit"><span data-lang="playSudoku">Play</span>
+            <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+          </span>
+        </a>
       </section>
       <footer>
         <span>© Jory Chen</span>
@@ -699,6 +718,7 @@ nav .profile svg{display:none}
     const $=q=>document.querySelector(q)
 const wording={
   game:['Game','游戏'], sudoku:['Sudoku','数独'], playSudoku:['Play','开始'],
+  orbitCopy:['Arrow keys or swipe','方向键或滑动操作'],
   minesweeper:['Minesweeper','扫雷'], minesCount:['10–99 mines · 5 levels','10 至 99 颗雷 · 5 档难度'],
   gameCount:['640 puzzles · 5 difficulty levels','640 道题 · 5 档难度'],
   work:['Work','作品'],wechat:['WeChat','微信号'],
@@ -825,6 +845,7 @@ copyButton.onclick=async()=>{
 function update(){
   document.documentElement.lang=lang?'zh-CN':'en'
   document.title='Jory Chen — '+(lang?'机器人研究与机械设计':'Robotics & Mechanical Design')
+  $('.orbit-link').href='./2048.html?lang='+document.documentElement.lang
   $('.mines-link').href='./minesweeper.html?lang='+document.documentElement.lang
   $('.sudoku-link').href='./sudoku.html?lang='+document.documentElement.lang
   $('#patent').href='https://patents.google.com/patent/CN122519919A/'+(lang?'zh':'en')
