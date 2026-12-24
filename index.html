@@ -32,7 +32,9 @@ svg{display:block}
 main{position:relative}
 .wrap{width:min(85%,1120px);margin:auto}
 .bar{height:84px;display:flex;align-items:center;justify-content:space-between}
-.mark{color:#f5fafc;margin-left:2px}
+.mark{display:grid;align-items:center;min-height:44px;min-width:44px;color:#f5fafc;margin-left:2px}
+.mark:hover{color:var(--blue)}
+nav a[href="#profile"]{white-space:nowrap}
 nav,nav a,footer a{display:flex;align-items:center}
 nav{gap:clamp(18px,2.3vw,35px);color:#d2dae0;font-size:15px;font-weight:450}
 nav a,#language{min-height:44px}
@@ -269,6 +271,10 @@ article p,.paper{font-size:16px}
 dialog{width:94vw;max-height:92dvh;border-radius:10px}
 #project-title{margin:3px 0 18px}
 }
+@media(min-width:491px) and (max-width:540px){
+nav{gap:13px}
+#language{padding-left:12px}
+}
 @media(max-width:490px){
 nav a[href="#publication"]{display:none}
 .wrap{width:89.5%}
@@ -281,6 +287,14 @@ nav{gap:clamp(12px,4vw,20px);font-size:13px}
 h1{font-size:clamp(49px,13.65vw,61px)}
 .runtime{font-size:12px;padding:6px 9px;left:12px;bottom:11px}
 .arr{width:20px}
+}
+@media(max-width:390px){
+nav{gap:10px}
+#language{padding-left:10px}
+}
+@media(max-width:350px){
+nav{font-size:12px}
+nav .profile svg{display:none}
 }
 @media(max-width:450px){
 [data-project=brolan] .caseHead .meta,[data-project=brolan] .caseHead time{gap:8px;font-size:clamp(10px,2.8vw,11.5px);letter-spacing:.055em}
@@ -319,7 +333,7 @@ h1{font-size:clamp(49px,13.65vw,61px)}
   <div class="sky" aria-hidden="true"><canvas></canvas></div>
   <main>
     <header class="bar wrap">
-      <a class="mark" href="#top" aria-label="Jory Chen">
+      <a class="mark" href="#profile" aria-label="Jory Chen · About Me">
         <svg viewBox="0 0 54 32" width="43" height="28" fill="none" aria-hidden="true">
           <path d="M4 19 2 23l4 5h10l7-5 7-19h-9M51 4H40l-7 5-5 14 4 5h12" stroke="currentColor" stroke-width="4.3" stroke-linejoin="bevel"/>
           <path d="m46 26 6 0" stroke="#85d6f1" stroke-width="4"/>
@@ -327,7 +341,7 @@ h1{font-size:clamp(49px,13.65vw,61px)}
       </a>
       <nav>
         <a href="#work" data-lang="work">Work</a>
-        <a href="#profile" data-lang="profile">Profile</a>
+        <a href="#profile" data-lang="profile">About Me</a>
         <a href="#publication" data-lang="publication">Publication</a>
         <a href="#game" data-lang="game">Game</a>
         <a class="profile" href="https://github.com/Jory-Chen" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
@@ -387,7 +401,7 @@ h1{font-size:clamp(49px,13.65vw,61px)}
       </section>
       <section id="profile" aria-labelledby="profile-title">
         <div class="profile-head" id="about">
-          <h2 id="profile-title" data-lang="profile">Profile</h2>
+          <h2 id="profile-title" data-lang="profile">About Me</h2>
           <p class="academic-name">Zhe Chen</p>
           <div class="contact-list">
             <a class="email" href="mailto:220320228@stu.hit.edu.cn">
@@ -647,7 +661,7 @@ const wording={
   gameCount:['640 puzzles · 5 difficulty levels','640 道题 · 5 档难度'],
   work:['Work','作品'],wechat:['WeChat','微信号'],
   copyID:['Copy WeChat ID','复制微信号'],copied:['Copied','已复制'],selectedID:['Selected','已选中'],
-  profile:['Profile','个人信息'],education:['Education','教育背景'],
+  profile:['About Me','关于我'],education:['Education','教育背景'],
   degree:['Bachelor of Engineering in Automation','自动化专业 · 工学学士'],
   school:['Harbin Institute of Technology, Shenzhen','哈尔滨工业大学（深圳）'],
   lab:['Research lab','研究实验室'],labName:['CI³ Lab','CI³ 协作智能实验室'],
@@ -770,6 +784,8 @@ function update(){
   toggle.lang=lang?'en':'zh-CN'
   toggle.textContent=lang?'EN':'中文'
   toggle.title=lang?'Switch to English':'切换至中文'
+  $('.mark').setAttribute('aria-label','Jory Chen · '+msg('profile'))
+  $('.mark').title=msg('profile')
   showCopyLabel()
   $('.replay').title=msg('replay')
   $('.replay').setAttribute('aria-label',msg('replay'))
