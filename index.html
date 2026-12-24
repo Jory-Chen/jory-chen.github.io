@@ -134,6 +134,13 @@ h2{font-size:clamp(28px,2.4vw,36px);font-weight:500;line-height:1.22;letter-spac
 #publication .paper{border:0;margin:0;padding:0;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.015em;align-items:start}
 #publication .paper .meta{margin:0 0 13px}
 #publication .paper .arr{margin-top:30px}
+#pub-title{text-wrap:balance}
+#publication #patent{margin-top:30px;padding-top:28px;border-top:1px solid var(--hair);scroll-margin-top:24px}
+#patent .patent-title{display:block;text-wrap:pretty}
+.patent-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;margin-top:13px;font-size:14px;line-height:1.6;color:var(--dim);letter-spacing:0}
+.patent-info .identifier{font:14px var(--mono);color:#c2d3de}
+.patent-info .provider{color:var(--blue)}
+#patent:hover .provider{color:#fff}
 .bio{color:var(--dim);margin-top:16px;line-height:1.8;text-wrap:pretty}
 footer{display:flex;align-items:center;justify-content:space-between;padding:28px 0 38px;font-size:14px;color:#8f9fac;border-top:1px solid var(--hair)}
 footer a{color:#b9cbd4;gap:10px}
@@ -345,7 +352,7 @@ nav .profile svg{display:none}
       <nav>
         <a href="#work" data-lang="work">Work</a>
         <a href="#profile" data-lang="profile">About Me</a>
-        <a href="#publication" data-lang="publication">Publication</a>
+        <a href="#publication" data-lang="publication">Publications</a>
         <a href="#game" data-lang="game">Game</a>
         <a class="profile" href="https://github.com/Jory-Chen" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
         <button id="language" lang="zh-CN">中文</button>
@@ -456,9 +463,9 @@ nav .profile svg{display:none}
         </div>
       </section>
       <section id="publication" aria-labelledby="pub-title">
-        <h2 id="pub-title" data-lang="publication">Publication</h2>
+        <h2 id="pub-title" data-lang="researchOutput">Publications &amp; Patents</h2>
         <div>
-          <a class="paper" href="https://ojs.aaai.org/index.php/AAAI/article/download/38955/42917" target="_blank" rel="noopener noreferrer">
+          <a class="paper" data-paper="aaai" href="https://ojs.aaai.org/index.php/AAAI/article/download/38955/42917" target="_blank" rel="noopener noreferrer">
             <span>
               <span class="meta" data-lang="venue">AAAI 2026 · Co-author · PDF</span>
               <span id="paper-name" lang="en">Gentle Manipulation Policy Learning via Demonstrations from VLM Planned Atomic Skills</span>
@@ -466,6 +473,18 @@ nav .profile svg{display:none}
             <svg width="23" height="23" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
           </a>
           <p class="bio" data-lang="finding"></p>
+          <a class="paper" id="patent" href="https://patents.google.com/patent/CN122519919A/en" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="meta" data-lang="patentType">Chinese patent application · Co-inventor</span>
+              <span class="patent-title" data-lang="patentTitle">Control method of rotating device for hoisting operation and rotating device</span>
+              <span class="patent-info">
+                <span class="identifier">CN122519919A</span>
+                <time datetime="2026-08-07" data-lang="patentDate">Published Aug 7, 2026</time>
+                <span class="provider">Google Patents</span>
+              </span>
+            </span>
+            <svg width="23" height="23" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+          </a>
         </div>
       </section>
       <section id="game" aria-labelledby="game-title">
@@ -703,7 +722,11 @@ const wording={
   previous:['Previous image','上一张'],next:['Next image','下一张'],
   enlarge:['Enlarge image','放大查看'],pictures:['Project images','项目图片'],
   experiments:['UR5 tasks','UR5 实验任务'],source:['Zhou et al. · AAAI 2026 · Fig. 6','Zhou 等 · AAAI 2026 · 图 6'],
-  publication:['Publication','论文'],venue:['AAAI 2026 · Co-author · PDF','AAAI 2026 · 合著论文 · PDF'],
+  publication:['Publications','论文与专利'],researchOutput:['Publications & Patents','论文与专利'],
+  patentType:['Chinese patent application · Co-inventor','中国发明专利申请 · 共同发明人'],
+  patentTitle:['Control method of rotating device for hoisting operation and rotating device','用于吊装作业的旋转装置的控制方法及旋转装置'],
+  patentDate:['Published Aug 7, 2026','2026 年 8 月 7 日公布'],
+  venue:['AAAI 2026 · Co-author · PDF','AAAI 2026 · 合著论文 · PDF'],
   finding:['We used a vision-language model to plan simple actions and trained each action in simulation with limits on contact force. A robot could then learn a longer task from the resulting demonstrations.','我们用视觉语言模型规划基础动作，在仿真中限制接触力并训练各项动作技能。把这些动作串成示范后，机器人就能从中学习多步骤操作。'],
   pub:['Related paper · AAAI 2026 · PDF','相关论文 · AAAI 2026 · PDF']
 }
@@ -804,6 +827,7 @@ function update(){
   document.title='Jory Chen — '+(lang?'机器人研究与机械设计':'Robotics & Mechanical Design')
   $('.mines-link').href='./minesweeper.html?lang='+document.documentElement.lang
   $('.sudoku-link').href='./sudoku.html?lang='+document.documentElement.lang
+  $('#patent').href='https://patents.google.com/patent/CN122519919A/'+(lang?'zh':'en')
   for(const el of document.querySelectorAll('[data-lang]'))el.textContent=msg(el.dataset.lang)
   toggle.lang=lang?'en':'zh-CN'
   toggle.textContent=lang?'EN':'中文'
@@ -925,7 +949,7 @@ zoom.onclose=()=>{zoom.onkeydown=null;empty(zoom)}
 function sequenceView(p){
   const fig=text('figure','experiment'),tasks=text('div','tasks'),frames=text('div','frames')
   const legend=text('figcaption'),desc=text('span'),credit=text('a','source-link',msg('source'))
-  credit.href=$('#publication .paper').href+'#page=7'
+  credit.href=$('#publication [data-paper="aaai"]').href+'#page=7'
   credit.target='_blank';credit.rel='noopener noreferrer'
   credit.insertAdjacentHTML('beforeend',arrow)
   tasks.setAttribute('role','group');tasks.setAttribute('aria-label',msg('experiments'))
@@ -1042,7 +1066,7 @@ function openProject(p,opener) {
     article.append(next)
   }
   if(p.id==='imitation'){
-    const link=$('#publication .paper').cloneNode(true)
+    const link=$('#publication [data-paper="aaai"]').cloneNode(true)
     link.querySelector('#paper-name').removeAttribute('id')
     link.querySelector('.meta').textContent=msg('pub')
     article.append(link)
