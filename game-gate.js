@@ -22,6 +22,15 @@
 #game-toggle:hover,#game-toggle:focus-visible{color:#8cdbef}
 #game-toggle[aria-expanded=true] path{d:path("M7 10V7a5 5 0 0 1 10 0")}
 #game-toggle[aria-expanded=true] svg{opacity:.72}
+.game-package[aria-busy=true]{cursor:progress}
+.game-package:focus-visible{outline:2px solid #8cdbef;outline-offset:5px}
+.game-package:hover .maker-visit svg{transform:translateY(2px)}
+.game-package .game-copy{min-width:0}
+.game-package [data-info]{font-size:13px}
+@media(max-width:490px){
+  #game .game-package{display:grid;grid-template-columns:46px 1fr;align-items:start}
+  .game-package .maker-visit{grid-column:2;justify-self:start;font-size:14px}
+}
 #game-prompt{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(22px,6vw,32px);width:min(calc(100vw - 36px),394px);max-width:none;max-height:92dvh;color:#eff6fa;background:#0b131b;border:1px solid #2a3f4b;border-radius:15px;box-shadow:0 24px 90px #0008;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Microsoft YaHei",sans-serif;color-scheme:dark}
 #game-prompt *{box-sizing:border-box}
 #game-prompt::backdrop{background:#010407bd;backdrop-filter:blur(9px)}
@@ -82,9 +91,64 @@
       const template=document.createElement('template')
       template.innerHTML=menu[+chinese()]
       section.append(template.content)
+      section.querySelectorAll('[data-package]').forEach(bindDownload)
     }else{
       nav.setAttribute('aria-haspopup','dialog')
       toggle.setAttribute('aria-haspopup','dialog')
+    }
+  }
+  function bindDownload(link){
+    const info=link.querySelector('[data-info]')
+    const details=info.textContent
+    link.onkeydown=e=>{
+      if(e.key===' '){e.preventDefault();link.click()}
+    }
+    link.onclick=async e=>{
+      e.preventDefault()
+      if(!activeKey||link.hasAttribute('aria-busy'))return
+      const start=revision
+      const current=()=>link.isConnected&&menu&&activeKey&&start===revision
+      const {package:path,file,size}=link.dataset
+      link.setAttribute('aria-busy','true')
+      info.textContent=t('Preparing download…','正在准备下载…')
+      try{
+        const key=await crypto.subtle.importKey('raw',bytes(activeKey),'AES-GCM',false,['decrypt'])
+        const r=await fetch('./'+path,{credentials:'omit',referrerPolicy:'no-referrer'})
+        if(!r.ok)throw Error('download')
+        const reader=r.body.getReader()
+        const pkg=new Uint8Array(Number(size)+28)
+        let pos=0,percent=0
+        while(true){
+          const {value,done}=await reader.read()
+          if(done)break
+          if(!current()){await reader.cancel();return}
+          pkg.set(value,pos)
+          pos+=value.length
+          const amount=Math.floor(100*pos/pkg.length)
+          if(amount!==percent){
+            percent=amount
+            info.textContent=t('Downloading ','正在下载 ')+percent+'%'
+          }
+        }
+        if(!current())return
+        if(pos!==pkg.byteLength)throw Error('size')
+        const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:pkg.subarray(0,12),additionalData:encode(path)},key,pkg.subarray(12))
+        if(!current())return
+        const save=document.createElement('a')
+        const url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
+        save.href=url
+        save.download=file
+        document.body.append(save)
+        save.click()
+        save.remove()
+        setTimeout(()=>URL.revokeObjectURL(url),60000)
+        info.textContent=t('Extract the ZIP and run the EXE on Windows.','请在 Windows 上解压 ZIP，双击 EXE 运行。')
+      }catch{
+        if(current())info.textContent=t('Download failed. Click to retry.','下载未完成，点击重试。')
+      }finally{
+        link.removeAttribute('aria-busy')
+        setTimeout(()=>{if(current()&&!link.hasAttribute('aria-busy'))info.textContent=details},12000)
+      }
     }
   }
   function lock(){
